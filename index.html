@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Morni G ❤️</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root { --pink: #ff4d6d; --light-pink: #ffccd5; }
+        body { 
+            margin: 0; padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--light-pink); 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            min-height: 100vh; overflow-x: hidden; text-align: center; 
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 25px;
+            animation: float 6s linear infinite;
+            z-index: 9999; 
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container { 
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 2.5rem; border-radius: 40px; 
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3); 
+            max-width: 85%; z-index: 10; 
+            border: 2px solid white;
+            position: relative;
+        }
+
+        h1 { color: var(--pink); font-size: 1.8rem; margin-bottom: 1.5rem; }
+
+        .main-gif, .main-video { 
+            width: 320px; height: 320px; 
+            object-fit: contain; border-radius: 25px; 
+            margin-bottom: 1.5rem;
+        }
+
+        .btns { display: flex; gap: 15px; justify-content: center; margin-top: 10px; min-height: 60px; }
+        .btn { padding: 15px 30px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        
+        #yesBtn { background-color: #ff4d6d; color: white; position: relative; z-index: 11; }
+        #noBtn { background-color: #fff; color: var(--pink); border: 2px solid var(--pink); position: relative; }
+        
+        .signature { margin-top: 20px; color: var(--pink); font-weight: bold; line-height: 1.2; }
+        .signature span { font-size: 1.2rem; display: block; }
+        .my-love { font-size: 0.9rem !important; font-weight: normal; }
+
+        #calendarSection, #finalSection { display: none; }
+        input[type="date"] { padding: 12px; border-radius: 15px; border: 2px solid var(--pink); margin: 15px 0; }
+
+        .instruction {
+            color: #000;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Credits Style for all pages */
+        .dev-credits {
+            margin-top: 25px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--pink);
+        }
+        .dev-name {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.4rem;
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        .insta-id {
+            display: block;
+            margin-top: 3px;
+            color: #555;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="proposalSection">
+            <h1 id="headline">❤️😏Will You Be My Valentine? 🥺🦋</h1>
+            <img src="happy1.gif" class="main-gif" id="displayGif">
+            <div class="btns">
+                <button class="btn" id="yesBtn" onclick="handleYes()">Yes 🥰</button>
+                <button class="btn" id="noBtn" onclick="handleNo()">No 😭</button>
+            </div>
+            <div class="signature">
+                <span>Morni g</span>
+                <span class="my-love">(My Love) ❤️</span>
+            </div>
+        </div>
+
+        <div id="calendarSection">
+            <h1>Pick Our Date! 📅✨</h1>
+            <img src="findcat.gif" class="main-gif">
+            <input type="date" id="eventDate" value="2026-02-14"><br>
+            <button class="btn" id="yesBtn" onclick="showFinal()">Confirm Date 🥂</button>
+            <div class="signature">
+                <span>Morni g</span>
+                <span class="my-love">(My Love) ❤️</span>
+            </div>
+        </div>
+
+        <div id="finalSection">
+            <div id="captureArea">
+                <h1>It's a Date! 😘💍</h1>
+                <video class="main-video" autoplay loop muted playsinline>
+                    <source src="images.mp4" type="video/mp4">
+                </video>
+                <p id="finalMsg" style="font-size: 1.3rem; font-weight: bold; color: var(--pink);"></p>
+                <div class="signature">
+                    <span>Morni g</span>
+                    <span class="my-love">(My Love) ❤️</span>
+                </div>
+            </div>
+            
+            <button class="btn" id="shareBtn" onclick="takeScreenshotAndShare()" style="background-color: #25D366; color: white; margin-top: 10px;">
+                Share Confirmation 🚀
+            </button>
+
+            <p class="instruction">
+                Take a screenshot of this and send it to your love, <br> 
+                crush or your special person i know it's me! 📸✨
+            </p>
+        </div>
+
+        <div class="dev-credits">
+            <span class="dev-name">Created by Ashish</span>
+            <a href="https://instagram.com/itz__ash.16" class="insta-id">@itz__ash.16</a>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noGifs = ["crycat-crying-cat.gif", "tenor.gif", "giphy.gif", "tenor (1).gif"];
+        const noTexts = ["Ek baar aur soch lo? 🥺", "Mana mat karo na... 😭", "Dil toot jayega mera! 💔", "Plzzzz maan jao! 🙏"];
+
+        function createEmoji() {
+            const emojis = ['❤️', '🦋', '💖', '✨', '🌸'];
+            const e = document.createElement('div');
+            e.className = 'floating-emoji';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 6000);
+        }
+        setInterval(createEmoji, 300);
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const gif = document.getElementById('displayGif');
+            const head = document.getElementById('headline');
+            noBtn.style.position = "fixed";
+            noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+            noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+            gif.src = noGifs[noCount % noGifs.length];
+            head.innerText = noTexts[noCount % noTexts.length];
+            const yesBtn = document.getElementById('yesBtn');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 2) + 'px';
+            noCount++;
+        }
+
+        function handleYes() {
+            document.getElementById('proposalSection').style.display = 'none';
+            document.getElementById('calendarSection').style.display = 'block';
+        }
+
+        function showFinal() {
+            const date = document.getElementById('eventDate').value;
+            document.getElementById('calendarSection').style.display = 'none';
+            document.getElementById('finalSection').style.display = 'block';
+            document.getElementById('finalMsg').innerText = `Locked for ${date}! I Love You, Morni g! ❤️`;
+        }
+
+        async function takeScreenshotAndShare() {
+            const area = document.getElementById('captureArea');
+            const btn = document.getElementById('shareBtn');
+            btn.innerText = "Processing... ⏳";
+            try {
+                const canvas = await html2canvas(area, { backgroundColor: "#ffffff", useCORS: true, scale: 2 });
+                const dataUrl = canvas.toDataURL('image/png');
+                const blob = await (await fetch(dataUrl)).blob();
+                const file = new File([blob], 'date-confirmed.png', { type: blob.type });
+                if (navigator.share && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: 'Date Confirmation', text: 'It is a date! ❤️' });
+                } else {
+                    const link = document.createElement('a');
+                    link.download = 'date-confirmed.png';
+                    link.href = dataUrl;
+                    link.click();
+                    alert("Share feature not supported on this browser. Image downloaded instead!");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Error generating image. Please take a manual screenshot.");
+            } finally { btn.innerText = "Share Confirmation 🚀"; }
+        }
+    </script>
+</body>
+</html>
